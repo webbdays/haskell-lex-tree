@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#453A62">
+<title>Revised Haskell 2010 Report · live lexical tree</title>
+<meta name="description" content="Live tree of the lexical grammar of the Revised Haskell 2010 Language Report, regenerated from the Haskell Foundation GitHub repository.">
+<style>
+:root{color-scheme:light dark;--bg:#faf9fc;--fg:#1f1a2e;--mut:#6b6580;--card:#fff;--line:#e3dff0;--hov:rgba(94,80,134,.12);--sel:rgba(143,78,139,.2);--p1:#453A62;--p2:#5E5086;--p3:#8F4E8B}
+@media(prefers-color-scheme:dark){:root{--bg:#14111c;--fg:#ece9f5;--mut:#a39db8;--card:#1c1828;--line:#352b4d;--hov:rgba(160,140,220,.14);--sel:rgba(143,78,139,.38)}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header{background:var(--p1);color:#fff}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:9px;background:var(--p3);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:500}
+h1{font-size:18px;font-weight:600;margin:0;line-height:1.3}
+.sub{font-size:13px;color:#d9d3ea}
+#live{margin-left:auto;font-size:13px;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#5DCAA5;flex:none}.dot.err{background:#EF9F27}.dot.load{background:#B4B2A9}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0 4px}
+input[type=search]{flex:1;min-width:170px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
+button,select{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+button:hover{border-color:var(--p3)}
+button[aria-pressed=true]{background:var(--p2);color:#fff;border-color:var(--p2)}
+:focus-visible{outline:2px solid var(--p3);outline-offset:2px}
+.meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+#panel{padding:14px 16px;min-height:112px}
+#tree{padding:10px;margin:14px 0}
+.ch,.pd,.prod,.old{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.r{display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:6px;cursor:pointer;min-height:32px}
+.r:hover{background:var(--hov)}.r.sel{background:var(--sel)}
+.tg{width:14px;flex:none;text-align:center;font-size:12px;color:var(--mut)}
+.ch{flex:none;padding:2px 9px;border-radius:6px;background:var(--p2);color:#fff;font-size:13px;line-height:1.5}
+.ch.m{background:var(--p3)}.ch.rf{background:transparent;color:var(--fg);border:1px dashed var(--p3)}.ch.un{background:#A32D2D}
+.pd{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--mut)}
+.bd{flex:none;font-size:11px;padding:1px 7px;border-radius:6px;background:var(--p3);color:#fff}.bd.live{background:var(--p1);outline:1px solid var(--p3)}
+.kids{margin-left:13px;padding-left:9px;border-left:1px solid var(--line)}
+.hit .ch{outline:2px solid var(--p3);outline-offset:1px}
+#tree.foc .r.pl .ch{opacity:.3}
+.nl{cursor:pointer;padding:0 4px;border-radius:4px;background:rgba(94,80,134,.25)}.nl.un{cursor:default;background:rgba(163,45,45,.3)}
+.nt{font-weight:600}.tm{padding:0 4px;border-radius:4px;background:rgba(143,78,139,.22)}.tx{font-style:italic;color:var(--mut)}.op{color:var(--mut)}
+.ptop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.prod{font-size:13px;line-height:1.9;word-break:break-word}.old{font-size:12px;color:var(--mut);margin-top:6px;word-break:break-word}
+.small{font-size:12px;color:var(--mut);margin:8px 0}
+footer{font-size:12px;color:var(--mut);padding:0 0 32px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--p1);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="top">
+<div class="logo" aria-hidden="true">λ</div>
+<div><h1>Revised Haskell 2010 Report · lexical tree</h1>
+<div class="sub">Generated live from the Haskell Foundation repository · <span id="commit">…</span></div></div>
+<div id="live"><span class="dot load"></span>Checking…</div>
+</div></div></header>
+<main class="wrap">
+<div class="bar">
+<input id="q" type="search" placeholder="Find a nonterminal, e.g. idchar" aria-label="Find a nonterminal">
+<button id="ex">Expand all</button><button id="co">Collapse all</button>
+<button id="fo" aria-pressed="false">Highlight changes</button><button id="now">Check now</button>
+<label class="small" style="margin:0">Auto-check
+<select id="iv"><option value="0">off</option><option value="30000">30 s</option><option value="60000" selected>1 min</option><option value="300000">5 min</option></select></label>
+</div>
+<div class="meta" id="meta"></div>
+<section id="panel" class="card" aria-live="polite"></section>
+<section id="tree" class="card" role="tree" aria-label="Lexical grammar tree"><p style="padding:8px">Loading the report source…</p></section>
+</main>
+<footer><div class="wrap">
+<p>Unofficial visualisation, not affiliated with the Haskell Foundation. Grammar text is read at view time from
+<a href="https://github.com/haskellfoundation/haskell-2010-revised-report">haskellfoundation/haskell-2010-revised-report</a>
+(<code>chapters/10-syntax-reference.typ</code>, with <code>chapters/02-lexical-structure.typ</code> as fallback). It is a derived view and is not a definition of the Haskell 2010 Language.</p>
+<p>"Revised" and "new" compare against a baseline commit (default: the oldest commit of the grammar file). Pin another one with <code>#base=&lt;full-commit-sha&gt;</code> in the URL.</p>
+<p id="test"></p>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This page needs JavaScript to fetch and parse the report source.</noscript>
+<script>
+(()=>{
+'use strict';
+const REPO='haskellfoundation/haskell-2010-revised-report';
+const FILES=['chapters/10-syntax-reference.typ','chapters/02-lexical-structure.typ'];
+const RAW=(ref,p)=>'https://raw.githubusercontent.com/'+REPO+'/'+ref+'/'+p;
+const API='https://api.github.com/repos/'+REPO;
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
+const S={sig:null,defs:null,tree:null,nodes:new Map(),open:new Set(),sel:null,base:null,baseErr:null,commit:null,checked:0,err:null,busy:false,timer:null,fresh:new Set(),diag:null,counts:{rev:0,nw:0}};
+
+const uniq=a=>[...new Set(a)];
+const unesc=s=>s.replace(/\\u\{([0-9a-fA-F]+)\}/g,(m,h)=>String.fromCodePoint(parseInt(h,16))).replace(/\\(.)/g,'$1');
+const canon=ts=>ts.map(t=>t.k+':'+t.v).join('\u0001');
+const tokStr=ts=>ts.map(t=>t.k==='t'?"'"+t.v+"'":t.v).join(' ').replace(/([({[⟨]) /g,'$1').replace(/ ([)}\]⟩])/g,'$1');
+const ago=t=>{const s=Math.round((Date.now()-t)/1000);return s<60?s+' s ago':Math.round(s/60)+' min ago';};
+const mergeDefs=ms=>{const o=new Map();ms.forEach(m=>m.forEach((v,k)=>{if(!o.has(k))o.set(k,v);}));return o;};
+const fetchText=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.text();};
+
+function scanMath(s,i){
+  let j=i+1,q=false;
+  while(j<s.length){
+    const c=s[j];
+    if(q){if(c==='\\')j+=2;else{if(c==='"')q=false;j++;}continue;}
+    if(c==='"'){q=true;j++;continue;}
+    if(c==='$')return j+1;
+    j++;
+  }
+  return -1;
+}
+function matchParen(s,j){
+  let d=0,q=false;
+  for(let i=j;i<s.length;i++){
+    const c=s[i];
+    if(q){if(c==='\\')i++;else if(c==='"')q=false;continue;}
+    if(c==='"')q=true;else if(c==='(')d++;else if(c===')'){d--;if(d===0)return i;}
+  }
+  return s.length-1;
+}
+function readStr(s,i){
+  let j=i+1;
+  while(j<s.length&&s[j]!=='"')j+=s[j]==='\\'?2:1;
+  return{v:unesc(s.slice(i+1,j)),end:j+1};
+}
+const SPACING=new Set(['med','thin','thick','quad','wide','space','hide','zws']);
+function lex(s){
+  const out=[],st=[];let i=0;
+  const push=(k,v)=>out.push({k,v});
+  while(i<s.length){
+    const c=s[i];
+    if(/\s/.test(c)){i++;continue;}
+    if(c==='"'){const m=readStr(s,i);push('txt',m.v);i=m.end;continue;}
+    if(/[A-Za-z]/.test(c)){
+      const id=/^[A-Za-z]+(?:\.[A-Za-z]+)*/.exec(s.slice(i))[0];
+      i+=id.length;
+      let j=i;while(j<s.length&&/\s/.test(s[j]))j++;
+      if(s[j]==='('){
+        const e=matchParen(s,j);
+        const sm=/"((?:[^"\\]|\\.)*)"/.exec(s.slice(j+1,e));
+        const val=sm?unesc(sm[1]):'';
+        if(id==='nonterminal'||id==='nonterminaldef'){push('nt',val);i=e+1;continue;}
+        if(id==='terminal'||id==='mono'||id==='raw'){push('t',val);i=e+1;continue;}
+        if(id==='text'||id==='emph'||id==='italic'){push('txt',val);i=e+1;continue;}
+      }
+      if(id==='chevron.l'){push('p','⟨');continue;}
+      if(id==='chevron.r'){push('p','⟩');continue;}
+      if(/^(dots|ldots|dots\.h|dots\.c)$/.test(id)){push('raw','…');continue;}
+      if(SPACING.has(id))continue;
+      push('raw',id);continue;
+    }
+    if(c==='|'){push('op','|');i++;continue;}
+    if(c==='_'){
+      let j=i+1;while(/\s/.test(s[j]||''))j++;
+      if(s[j]==='('){st.push('s');i=j+1;continue;}
+      push('raw','_');i++;continue;
+    }
+    if(c==='('){st.push('g');push('p','(');i++;continue;}
+    if(c===')'){if(st.pop()!=='s')push('p',')');i++;continue;}
+    if('{}[]'.includes(c)){push('p',c);i++;continue;}
+    push('raw',c);i++;
+  }
+  return out;
+}
+function parseRows(src){
+  const defs=new Map();
+  const head=/\$\s*nonterminal(?:def)?\(\s*"([^"]+)"\s*\)\s*\$\s*,\s*\$\s*(?:->|arrow\.r|→)\s*\$\s*,\s*/g;
+  const cont=/(?:\s*,\s*\[[^\[\]]*\])*\s*,?\s*(?:\/\/[^\n]*\n\s*)*\[\s*\]\s*,\s*\$\s*\|\s*\$\s*,\s*/y;
+  let m;
+  while((m=head.exec(src))){
+    const pos=m.index+m[0].length;
+    if(src[pos]!=='$')continue;
+    let end=scanMath(src,pos);
+    if(end<0)continue;
+    let toks=lex(src.slice(pos+1,end-1));
+    for(;;){
+      cont.lastIndex=end;
+      if(!cont.exec(src))break;
+      const p2=cont.lastIndex;
+      if(src[p2]!=='$')break;
+      const e2=scanMath(src,p2);
+      if(e2<0)break;
+      toks=toks.concat([{k:'op',v:'|'}],lex(src.slice(p2+1,e2-1)));
+      end=e2;
+    }
+    head.lastIndex=end;
+    if(!defs.has(m[1]))defs.set(m[1],{toks,refs:uniq(toks.filter(t=>t.k==='nt').map(t=>t.v))});
+  }
+  return defs;
+}
+function treeOf(defs){
+  const seen=new Set(),undef=new Set(),nodes=new Map();
+  const mk=(name,ref)=>({name,ref,kids:[],toks:null,par:null});
+  const go=name=>{
+    const d=defs.get(name),n=mk(name,false);
+    seen.add(name);nodes.set(name,n);
+    if(!d){undef.add(name);return n;}
+    n.toks=d.toks;
+    for(const r of d.refs)n.kids.push(seen.has(r)?mk(r,true):go(r));
+    return n;
+  };
+  const root=go('program');
+  return{root,nodes,undef,seen};
+}
+const walkPar=(n,p)=>{n.par=p;n.kids.forEach(k=>walkPar(k,n));};
+
+function renderToks(box,toks,link){
+  let sp=false;
+  for(const t of toks){
+    const open=t.k==='p'&&'({[⟨'.includes(t.v);
+    const close=t.k==='p'&&')}]⟩'.includes(t.v);
+    if(sp&&!close)box.append(' ');
+    let e;
+    if(t.k==='nt'){
+      const ok=link&&S.nodes.has(t.v);
+      e=el('span',link?(ok?'nl':'nl un'):'nt',t.v);
+      if(ok)e.onclick=ev=>{ev.stopPropagation();go(t.v);};
+    }else if(t.k==='t')e=el('span','tm',t.v);
+    else if(t.k==='txt')e=el('span','tx',t.v);
+    else if(t.k==='op')e=el('span','op',t.v);
+    else e=document.createTextNode(t.v);
+    box.append(e);
+    sp=!open;
+  }
+}
+function statusOf(n){
+  if(!S.base||!n.toks)return '';
+  const b=S.base.defs[n.name];
+  if(!b)return 'new';
+  return canon(b)!==canon(n.toks)?'rev':'';
+}
+function setOpen(n,o){
+  if(!n.k)return;
+  n.open=o;n.k.style.display=o?'block':'none';n.tg.textContent=o?'▾':'▸';
+  n.r.setAttribute('aria-expanded',String(o));
+  if(o)S.open.add(n.name);else S.open.delete(n.name);
+}
+function build(n){
+  const w=el('div');
+  const r=el('div','r');r.tabIndex=0;r.setAttribute('role','treeitem');
+  const tg=el('span','tg',n.kids.length?'▸':'');
+  r.append(tg);
+  if(n.ref){r.append(el('span','ch rf',n.name+' ↗'));r.append(el('span','pd','jump to definition'));}
+  else{
+    r.append(el('span','ch'+(n.toks?'':' un'),n.name));
+    const bd=el('span','bd');bd.hidden=true;r.append(bd);n.bd=bd;
+    const pd=el('span','pd');
+    if(n.toks)renderToks(pd,n.toks,false);else pd.textContent='not defined in the parsed sources';
+    r.append(pd);
+  }
+  w.append(r);n.r=r;n.tg=tg;
+  if(n.kids.length){const k=el('div');k.setAttribute('role','group');k.className='kids';n.kids.forEach(c=>k.append(build(c)));w.append(k);n.k=k;}
+  r.onclick=()=>{if(n.ref){go(n.name);return;}select(n);if(n.k)setOpen(n,!n.open);};
+  r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.click();}};
+  return w;
+}
+function go(name){
+  const n=S.nodes.get(name);if(!n)return;
+  for(let p=n.par;p;p=p.par)setOpen(p,true);
+  select(n);n.r.scrollIntoView({block:'nearest'});
+}
+function select(n){
+  S.nodes.forEach(x=>x.r&&x.r.classList.remove('sel'));
+  S.sel=n.name;n.r.classList.add('sel');show(n);
+}
+function show(n){
+  const P=$('panel');P.textContent='';
+  if(!n){P.textContent='Select a nonterminal.';return;}
+  const st=statusOf(n);
+  const top=el('div','ptop');
+  top.append(el('span','ch'+(st?' m':''),n.name));
+  if(st)top.append(el('span','bd',st==='new'?'new vs baseline':'differs from baseline'));
+  if(S.fresh.has(n.name))top.append(el('span','bd live','changed live'));
+  P.append(top);
+  const d=el('div','prod');d.append('→ ');
+  if(n.toks)renderToks(d,n.toks,true);else d.append('Not defined in the parsed sources.');
+  P.append(d);
+  if(st==='rev'){const o=el('div','old');o.append('baseline: ');renderToks(o,S.base.defs[n.name],false);P.append(o);}
+  const k=n.kids.length;
+  P.append(el('div','small',(n.par?'child of '+n.par.name:'root')+' · '+k+(k===1?' child':' children')));
+  const b=el('button','','Copy rule');
+  b.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(n.name+' → '+tokStr(n.toks||[]));};
+  P.append(b);
+}
+function annotate(){
+  let rev=0,nw=0;
+  S.nodes.forEach(n=>{
+    const st=statusOf(n),fr=S.fresh.has(n.name);
+    if(st==='rev')rev++;if(st==='new')nw++;
+    n.r.classList.toggle('pl',!st&&!fr);
+    n.r.querySelector('.ch').classList.toggle('m',!!st);
+    n.bd.hidden=!(st||fr);
+    n.bd.textContent=fr?'live':(st==='new'?'new':'revised');
+    n.bd.classList.toggle('live',fr);
+  });
+  S.counts={rev,nw};
+  renderMeta();
+  if(S.sel)show(S.nodes.get(S.sel));
+}
+function renderMeta(){
+  const m=$('meta');m.textContent='';
+  if(!S.tree)return;
+  const add=t=>m.append(el('span','',t));
+  add(S.nodes.size+' productions');
+  if(S.base){
+    add('vs '+S.base.sha.slice(0,7)+(S.base.date?' ('+S.base.date+')':'')+': '+S.counts.rev+' revised, '+S.counts.nw+' new');
+    const rem=Object.keys(S.base.defs).filter(n=>!S.nodes.has(n));
+    if(rem.length)add('removed: '+rem.join(', '));
+  }else add(S.baseErr?'baseline unavailable: '+S.baseErr:'loading baseline…');
+  if(S.tree.undef.size)add('⚠ undefined: '+[...S.tree.undef].join(', '));
+  if(S.diag)add('parsed '+S.diag.n.join(' + ')+' rules');
+}
+function renderStatus(){
+  const l=$('live');l.textContent='';
+  l.append(el('span','dot'+(S.err?' err':S.checked?'':' load')));
+  l.append(document.createTextNode(S.err?'Offline ('+S.err+'), retrying':S.checked?'Live · checked '+ago(S.checked):'Checking…'));
+  const c=$('commit');c.textContent='';
+  const k=S.commit;
+  if(k&&/^https:\/\/github\.com\//.test(k.html_url)){
+    const a=el('a','',k.sha.slice(0,7));a.href=k.html_url;a.target='_blank';a.rel='noopener';
+    c.append('latest grammar change ',a,' · '+(k.commit.committer.date||'').slice(0,10));
+  }else c.append('commit info unavailable');
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),6000);}
+
+function applyDefs(defs,first){
+  if(S.defs&&!first)defs.forEach((d,name)=>{const p=S.defs.get(name);if(!p||canon(p.toks)!==canon(d.toks))S.fresh.add(name);});
+  S.defs=defs;
+  const host=$('tree');host.textContent='';
+  if(!defs.has('program')){S.tree=null;S.nodes=new Map();host.append(el('p','','Could not find the program production. The report source format may have changed.'));renderMeta();return;}
+  const t=treeOf(defs);S.tree=t;S.nodes=t.nodes;walkPar(t.root,null);
+  host.append(build(t.root));
+  if(first&&!S.open.size){S.open.add('program');t.root.kids.forEach(k=>{if(!k.ref)S.open.add(k.name);});}
+  const want=new Set(S.open);
+  S.nodes.forEach(n=>setOpen(n,want.has(n.name)));
+  select(S.nodes.get(S.sel)||t.root);
+  annotate();
+}
+async function refresh(){
+  if(S.busy)return null;
+  S.busy=true;
+  let res=null;
+  try{
+    const cb='?cb='+Math.floor(Date.now()/30000);
+    const texts=await Promise.all(FILES.map(f=>fetchText(RAW('main',f)+cb)));
+    S.checked=Date.now();S.err=null;
+    const sig=texts.join('\u0000');
+    res=sig!==S.sig;
+    if(res){
+      const first=S.sig===null;S.sig=sig;
+      const per=texts.map(parseRows);
+      S.diag={n:per.map(m=>m.size)};
+      applyDefs(mergeDefs(per),first);
+      if(!first)toast('Report changed upstream, tree regenerated');
+      loadCommit();
+    }
+  }catch(e){S.err=e.message||'network error';res=null;}
+  S.busy=false;renderStatus();
+  return res;
+}
+async function loadCommit(){
+  try{
+    const rs=await Promise.all(FILES.map(f=>fetch(API+'/commits?path='+encodeURIComponent(f)+'&per_page=1').then(r=>r.ok?r.json():[])));
+    const cs=rs.map(a=>a[0]).filter(Boolean).sort((a,b)=>new Date(b.commit.committer.date)-new Date(a.commit.committer.date));
+    S.commit=cs[0]||null;renderStatus();
+  }catch(e){}
+}
+async function oldest(path){
+  const u=API+'/commits?path='+encodeURIComponent(path)+'&per_page=1';
+  const r=await fetch(u);
+  if(!r.ok)throw new Error('GitHub API '+r.status);
+  const m=/[?&]page=(\d+)>;\s*rel="last"/.exec(r.headers.get('Link')||'');
+  if(!m)return (await r.json())[0];
+  const r2=await fetch(u+'&page='+m[1]);
+  if(!r2.ok)throw new Error('GitHub API '+r2.status);
+  return (await r2.json())[0];
+}
+async function loadBaseline(){
+  try{
+    const hm=/[#&]base=([0-9a-f]{7,40})/i.exec(location.hash);
+    const want=hm?hm[1].toLowerCase():null;
+    let c=null;try{c=JSON.parse(localStorage.getItem('hs-base-v1')||'null');}catch(e){}
+    if(c&&((want&&c.sha.startsWith(want))||(!want&&c.auto))){S.base=c;S.baseErr=null;annotate();return;}
+    let sha=want,date='';
+    if(!sha){const o=await oldest(FILES[0]);sha=o.sha;date=(o.commit.committer.date||'').slice(0,10);}
+    const texts=await Promise.all(FILES.map(f=>fetchText(RAW(sha,f)).catch(()=>'')));
+    const defs=mergeDefs(texts.map(parseRows));
+    if(!defs.has('program')||defs.size<20)throw new Error('baseline has an unrecognised format');
+    const t=treeOf(defs),out={};
+    t.seen.forEach(n=>{const d=defs.get(n);if(d)out[n]=d.toks;});
+    S.base={sha,date,auto:!want,defs:out};S.baseErr=null;
+    try{localStorage.setItem('hs-base-v1',JSON.stringify(S.base));}catch(e){}
+    annotate();
+  }catch(e){S.baseErr=e.message;renderMeta();}
+}
+function selfTest(){
+  const s=String.raw`// sample
+$nonterminal("small")$, $->$, $nonterminal("uniSmall") | terminal("_")$,
+$nonterminal("varid")$, $->$, $(nonterminal("small") {nonterminal("idchar") med })_(chevron.l nonterminal("reservedid") chevron.r)$,
+$nonterminaldef("reservedid")$, $->$, $terminal("case") | terminal("do")$, [],
+[], $|$, $terminal("forall") | terminal("\"")$, [],`;
+  let ok=false;
+  try{
+    const d=parseRows(s);
+    ok=d.size===3&&d.get('varid').refs.join()==='small,idchar,reservedid'&&d.get('small').toks.length===3
+      &&d.get('reservedid').toks.filter(t=>t.k==='t').map(t=>t.v).join('')==='casedoforall"';
+  }catch(e){}
+  $('test').textContent='Parser self-test: '+(ok?'passed':'FAILED, the Typst syntax handling is broken');
+}
+
+$('ex').onclick=()=>{if(S.tree)S.nodes.forEach(n=>setOpen(n,true));};
+$('co').onclick=()=>{if(!S.tree)return;S.nodes.forEach(n=>setOpen(n,false));setOpen(S.tree.root,true);};
+$('fo').onclick=function(){
+  const on=this.getAttribute('aria-pressed')!=='true';
+  this.setAttribute('aria-pressed',String(on));$('tree').classList.toggle('foc',on);
+  if(on)S.nodes.forEach(n=>{if(statusOf(n)||S.fresh.has(n.name))for(let p=n.par;p;p=p.par)setOpen(p,true);});
+};
+$('now').onclick=()=>refresh().then(c=>{if(c===false)toast('No changes upstream');});
+$('q').oninput=function(){
+  document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+  const v=this.value.trim().toLowerCase();if(!v)return;
+  S.nodes.forEach(n=>{if(n.name.toLowerCase().includes(v)){for(let p=n.par;p;p=p.par)setOpen(p,true);n.r.classList.add('hit');}});
+};
+function sched(){clearInterval(S.timer);const ms=+$('iv').value;if(ms)S.timer=setInterval(refresh,ms);}
+$('iv').onchange=sched;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-S.checked>15000)refresh();});
+addEventListener('hashchange',()=>{S.base=null;loadBaseline();});
+
+selfTest();sched();renderStatus();setInterval(renderStatus,5000);
+refresh();loadBaseline();
+})();
+</script>
+</body>
+</html>
