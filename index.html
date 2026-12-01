@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#453A62">
-<title>Revised Haskell 2010 Report · live lexical tree</title>
-<meta name="description" content="Live tree of the lexical grammar of the Revised Haskell 2010 Language Report, regenerated from the Haskell Foundation GitHub repository.">
+<title>Revised Haskell 2010 Report · live lexical tree + GHC stages</title>
+<meta name="description" content="Live tree of the lexical grammar of the Revised Haskell 2010 Language Report, regenerated from the Haskell Foundation GitHub repository, plus GHC compiler-stage tree viewers.">
 <style>
 :root{color-scheme:light dark;--bg:#faf9fc;--fg:#1f1a2e;--mut:#6b6580;--card:#fff;--line:#e3dff0;--hov:rgba(94,80,134,.12);--sel:rgba(143,78,139,.2);--p1:#453A62;--p2:#5E5086;--p3:#8F4E8B}
 @media(prefers-color-scheme:dark){:root{--bg:#14111c;--fg:#ece9f5;--mut:#a39db8;--card:#1c1828;--line:#352b4d;--hov:rgba(160,140,220,.14);--sel:rgba(143,78,139,.38)}}
@@ -17,13 +17,15 @@ header{background:var(--p1);color:#fff}
 .top{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
 .logo{width:38px;height:38px;border-radius:9px;background:var(--p3);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:500}
 h1{font-size:18px;font-weight:600;margin:0;line-height:1.3}
+.sec{font-size:16px;font-weight:600;margin:22px 0 8px}
 .sub{font-size:13px;color:#d9d3ea}
 #live{margin-left:auto;font-size:13px;display:flex;align-items:center;gap:8px}
 .dot{width:9px;height:9px;border-radius:50%;background:#5DCAA5;flex:none}.dot.err{background:#EF9F27}.dot.load{background:#B4B2A9}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0 4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 4px}
 input[type=search]{flex:1;min-width:170px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
 button,select{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
-button:hover{border-color:var(--p3)}
+button:hover:not(:disabled){border-color:var(--p3)}
+button:disabled{opacity:.5;cursor:not-allowed}
 button[aria-pressed=true]{background:var(--p2);color:#fff;border-color:var(--p2)}
 :focus-visible{outline:2px solid var(--p3);outline-offset:2px}
 .meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 0 12px}
@@ -43,7 +45,7 @@ button[aria-pressed=true]{background:var(--p2);color:#fff;border-color:var(--p2)
 #tree.foc .r.pl .ch{opacity:.3}
 .nl{cursor:pointer;padding:0 4px;border-radius:4px;background:rgba(94,80,134,.25)}.nl.un{cursor:default;background:rgba(163,45,45,.3)}
 .nt{font-weight:600}.tm{padding:0 4px;border-radius:4px;background:rgba(143,78,139,.22)}.tx{font-style:italic;color:var(--mut)}.op{color:var(--mut)}
-.ptop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ptop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
 .prod{font-size:13px;line-height:1.9;word-break:break-word}.old{font-size:12px;color:var(--mut);margin-top:6px;word-break:break-word}
 .small{font-size:12px;color:var(--mut);margin:8px 0}
 footer{font-size:12px;color:var(--mut);padding:0 0 32px}
@@ -54,11 +56,13 @@ footer{font-size:12px;color:var(--mut);padding:0 0 32px}
 <body>
 <header><div class="wrap"><div class="top">
 <div class="logo" aria-hidden="true">λ</div>
-<div><h1>Revised Haskell 2010 Report · lexical tree</h1>
+<div><h1>Revised Haskell 2010 Report · lexical tree + GHC stages</h1>
 <div class="sub">Generated live from the Haskell Foundation repository · <span id="commit">…</span></div></div>
 <div id="live"><span class="dot load"></span>Checking…</div>
 </div></div></header>
+
 <main class="wrap">
+<h2 class="sec">Lexical grammar tree</h2>
 <div class="bar">
 <input id="q" type="search" placeholder="Find a nonterminal, e.g. idchar" aria-label="Find a nonterminal">
 <button id="ex">Expand all</button><button id="co">Collapse all</button>
@@ -69,7 +73,11 @@ footer{font-size:12px;color:var(--mut);padding:0 0 32px}
 <div class="meta" id="meta"></div>
 <section id="panel" class="card" aria-live="polite"></section>
 <section id="tree" class="card" role="tree" aria-label="Lexical grammar tree"><p style="padding:8px">Loading the report source…</p></section>
+
+<h2 class="sec">GHC compiler stages <span class="small">(parser tree, syntax tree, semantic tree, Core tree)</span></h2>
+<section id="ghc" class="card" style="padding:14px 16px"></section>
 </main>
+
 <footer><div class="wrap">
 <p>Unofficial visualisation, not affiliated with the Haskell Foundation. Grammar text is read at view time from
 <a href="https://github.com/haskellfoundation/haskell-2010-revised-report">haskellfoundation/haskell-2010-revised-report</a>
@@ -78,8 +86,22 @@ footer{font-size:12px;color:var(--mut);padding:0 0 32px}
 <p id="test"></p>
 </div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<noscript>This page needs JavaScript to fetch and parse the report source.</noscript>
+<noscript>This page needs JavaScript.</noscript>
+
+<script id="ghc-loader">
+/* GHC-in-browser loader: intentionally empty.
+   To enable the "Run GHC" button, define an async function here:
+
+     window.runGhc = async (source, flags) => { ...; return {stdout:'...', stderr:'...'}; };
+
+   Copy the setup from the official playground (github.com/haskell-wasm/ghc-in-browser, index.html):
+   fetch rootfs.tar.zst, extract it with bsdtar.wasm into a browser_wasi_shim filesystem, load dyld.mjs
+   (DyLDBrowserHost) with stdout and stderr callbacks, then call the exported myMain with the flags
+   and the source. Download only after a click (about 63 MB) and pin the files by SHA-256. */
+</script>
+
 <script>
+/* ===================== Part 1: live lexical grammar tree ===================== */
 (()=>{
 'use strict';
 const REPO='haskellfoundation/haskell-2010-revised-report';
@@ -348,7 +370,7 @@ async function refresh(){
     res=sig!==S.sig;
     if(res){
       const first=S.sig===null;S.sig=sig;
-      const per=texts.map(parseRows);
+      const per=texts.map(t=>parseRows(t));
       S.diag={n:per.map(m=>m.size)};
       applyDefs(mergeDefs(per),first);
       if(!first)toast('Report changed upstream, tree regenerated');
@@ -384,7 +406,7 @@ async function loadBaseline(){
     let sha=want,date='';
     if(!sha){const o=await oldest(FILES[0]);sha=o.sha;date=(o.commit.committer.date||'').slice(0,10);}
     const texts=await Promise.all(FILES.map(f=>fetchText(RAW(sha,f)).catch(()=>'')));
-    const defs=mergeDefs(texts.map(parseRows));
+    const defs=mergeDefs(texts.map(t=>parseRows(t)));
     if(!defs.has('program')||defs.size<20)throw new Error('baseline has an unrecognised format');
     const t=treeOf(defs),out={};
     t.seen.forEach(n=>{const d=defs.get(n);if(d)out[n]=d.toks;});
@@ -405,7 +427,7 @@ $nonterminaldef("reservedid")$, $->$, $terminal("case") | terminal("do")$, [],
     ok=d.size===3&&d.get('varid').refs.join()==='small,idchar,reservedid'&&d.get('small').toks.length===3
       &&d.get('reservedid').toks.filter(t=>t.k==='t').map(t=>t.v).join('')==='casedoforall"';
   }catch(e){}
-  $('test').textContent='Parser self-test: '+(ok?'passed':'FAILED, the Typst syntax handling is broken');
+  $('test').textContent='Grammar-parser self-test: '+(ok?'passed':'FAILED, the Typst syntax handling is broken');
 }
 
 $('ex').onclick=()=>{if(S.tree)S.nodes.forEach(n=>setOpen(n,true));};
@@ -417,7 +439,7 @@ $('fo').onclick=function(){
 };
 $('now').onclick=()=>refresh().then(c=>{if(c===false)toast('No changes upstream');});
 $('q').oninput=function(){
-  document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+  document.querySelectorAll('#tree .hit').forEach(e=>e.classList.remove('hit'));
   const v=this.value.trim().toLowerCase();if(!v)return;
   S.nodes.forEach(n=>{if(n.name.toLowerCase().includes(v)){for(let p=n.par;p;p=p.par)setOpen(p,true);n.r.classList.add('hit');}});
 };
@@ -428,6 +450,137 @@ addEventListener('hashchange',()=>{S.base=null;loadBaseline();});
 
 selfTest();sched();renderStatus();setInterval(renderStatus,5000);
 refresh();loadBaseline();
+})();
+</script>
+
+<script>
+/* ===================== Part 2: GHC stage viewers (parser, syntax, semantic, Core) ===================== */
+(()=>{
+'use strict';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
+const GHC_FLAGS=['-fforce-recomp','-ddump-parsed-ast','-ddump-rn-ast','-ddump-tc-ast','-ddump-ds','-ddump-simpl','-dsuppress-all','-dsuppress-uniques'];
+const STAGES=[
+ {id:'parsed',name:'Parser tree',test:/pars/i,mode:'ast'},
+ {id:'renamed',name:'Syntax tree',test:/renam|\brn\b/i,mode:'ast'},
+ {id:'typechecked',name:'Semantic tree',test:/typecheck|\btc\b/i,mode:'ast'},
+ {id:'core',name:'Core tree',test:/desugar|core|simpl/i,mode:'core'}];
+
+function splitSections(text){
+  const re=/^={5,}\s*(.+?)\s*={5,}[ \t]*$/gm,out=[];let m,last=null;
+  while((m=re.exec(text))){
+    if(last)last.body=text.slice(last.start,m.index).trim();
+    last={title:m[1],start:re.lastIndex,body:''};out.push(last);
+  }
+  if(last)last.body=text.slice(last.start).trim();
+  return out;
+}
+function parseAst(text){
+  const re=/[()\[\]]|\{[^}]*\}|"(?:[^"\\]|\\.)*"|[^\s()\[\]{}"]+/g;
+  const root={label:'',atoms:[],kids:[],named:true},st=[root];let m;
+  while((m=re.exec(text))){
+    const t=m[0],top=st[st.length-1];
+    if(t==='('||t==='['){const n={label:t==='['?'[ ]':'',atoms:[],kids:[],named:t==='['};top.kids.push(n);st.push(n);}
+    else if(t===')'||t===']'){if(st.length>1)st.pop();}
+    else if(!top.named){top.label=t;top.named=true;}
+    else top.atoms.push(t);
+  }
+  return root;
+}
+function parseIndent(text){
+  const root={label:'',kids:[],ind:-1},st=[root];
+  for(const raw of text.split('\n')){
+    if(!raw.trim())continue;
+    const ind=raw.match(/^ */)[0].length;
+    while(st.length>1&&st[st.length-1].ind>=ind)st.pop();
+    const n={label:raw.trim(),kids:[],ind};st[st.length-1].kids.push(n);st.push(n);
+  }
+  return root;
+}
+function selfTest(){
+  const r=parseAst('(A (B "x" y) [ (C) {s} ])'),a=r.kids[0];
+  return a.label==='A'&&a.kids[0].label==='B'&&a.kids[0].atoms.join()==='"x",y'&&a.kids[1].kids[0].label==='C'&&a.kids[1].atoms[0]==='{s}';
+}
+function mkRow(n,mode,depth){
+  const w=el('div'),r=el('div','r');r.tabIndex=0;
+  const tg=el('span','tg',n.kids.length?'▸':'');r.append(tg);
+  if(mode==='ast'){r.append(el('span','ch',n.label||'·'));const a=n.atoms.join(' ');if(a)r.append(el('span','pd',a));}
+  else{const t=el('span','pd',n.label);t.style.cssText='white-space:pre-wrap;color:var(--fg)';r.append(t);}
+  w.append(r);
+  let k=null,open=false;
+  r.onclick=()=>{
+    if(!n.kids.length)return;
+    if(!k){k=el('div','kids');n.kids.forEach(c=>k.append(mkRow(c,mode,depth+1)));w.append(k);}
+    open=!open;k.style.display=open?'block':'none';tg.textContent=open?'▾':'▸';
+  };
+  r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.click();}};
+  if(depth<2&&n.kids.length)r.click();
+  return w;
+}
+
+function mount(root,runGhc){
+  root.textContent='';
+  const intro=el('p','small','Compile a Haskell snippet with GHC and browse the parser tree, syntax (renamed) tree, semantic (typechecked) tree and Core. Run GHC in the browser below, or paste dump output produced elsewhere.');
+  const src=el('textarea');src.rows=7;src.spellcheck=false;
+  src.style.cssText='width:100%;font:13px ui-monospace,Menlo,Consolas,monospace;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)';
+  src.value='module Main where\n\nmain :: IO ()\nmain = print (map (+ 1) [1, 2, 3 :: Int])\n';
+  const bar=el('div','bar'),run=el('button','','Run GHC'),status=el('span','small','');
+  run.disabled=!runGhc;
+  status.textContent=runGhc?'':'In-browser GHC loader not installed (see the ghc-loader script). Use the options below.';
+  const flagsBtn=el('button','','Copy GHC flags');
+  flagsBtn.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(GHC_FLAGS.join(' '));status.textContent='Copied: '+GHC_FLAGS.join(' ');};
+  bar.append(run,flagsBtn,status);
+
+  const pl=el('details');pl.append(el('summary','small','Official GHC-in-browser playground (loads about 63 MB on click; Chromium recommended)'));
+  const plBtn=el('button','','Load playground here');const holder=el('div');let frame=null;
+  plBtn.onclick=()=>{
+    if(frame)return;
+    frame=document.createElement('iframe');
+    frame.src='https://haskell-wasm.github.io/ghc-in-browser/';
+    frame.referrerPolicy='no-referrer';
+    frame.style.cssText='width:100%;height:520px;border:1px solid var(--line);border-radius:8px;margin-top:8px';
+    holder.append(frame);plBtn.disabled=true;
+  };
+  pl.append(el('p','small','In the playground, add the flags copied above to its GHC options, run, then copy its output into the paste box.'),plBtn,holder);
+
+  const det=el('details');if(!runGhc)det.open=true;
+  det.append(el('summary','small','Paste GHC dump output'));
+  const pta=el('textarea');pta.rows=6;pta.style.cssText=src.style.cssText;
+  const pbtn=el('button','','Show pasted output');det.append(pta,pbtn);
+
+  const tabs=el('div','bar'),view=el('div');view.style.marginTop='8px';
+  let res=null,cur='parsed';
+  const defs=[...STAGES.map(s=>[s.id,s.name]),['msg','Messages'],['raw','Raw']];
+  const btns=defs.map(([id,name])=>{const b=el('button','',name);b.onclick=()=>{cur=id;render();};tabs.append(b);return[id,b];});
+  function show(out,err){res={out,err,sections:splitSections(out+'\n'+err)};render();}
+  function render(){
+    btns.forEach(([id,b])=>b.setAttribute('aria-pressed',String(id===cur)));
+    view.textContent='';
+    if(!res){view.append(el('p','small','Nothing yet.'));return;}
+    if(cur==='raw'||cur==='msg'){
+      const p=el('pre');p.style.cssText='white-space:pre-wrap;font:12px ui-monospace,Menlo,monospace;overflow:auto';
+      p.textContent=cur==='raw'?res.out+(res.err?'\n--- stderr ---\n'+res.err:''):(res.err||'(no messages)');
+      view.append(p);return;
+    }
+    const st=STAGES.find(s=>s.id===cur);
+    const secs=res.sections.filter(s=>{const h=STAGES.find(x=>x.test.test(s.title));return h&&h.id===cur;});
+    if(!secs.length){view.append(el('p','small','No section for this stage. Banners seen: '+(res.sections.map(s=>s.title).join(' · ')||'none')));return;}
+    secs.forEach(s=>{
+      const h=el('div','ptop');h.append(el('span','ch m',s.title));view.append(h);
+      const t=(st.mode==='ast'?parseAst:parseIndent)(s.body),box=el('div');
+      t.kids.forEach(k=>box.append(mkRow(k,st.mode,0)));view.append(box);
+    });
+  }
+  run.onclick=async()=>{
+    run.disabled=true;status.textContent='Running GHC…';
+    try{const r=await runGhc(src.value,GHC_FLAGS);show(r.stdout||'',r.stderr||'');status.textContent='Done';}
+    catch(e){status.textContent='Error: '+(e.message||e);}
+    run.disabled=false;
+  };
+  pbtn.onclick=()=>show(pta.value,'');
+  const foot=el('p','small','Viewer self-test: '+(selfTest()?'passed':'FAILED')+' (mechanical check on a synthetic string, not GHC output)');
+  root.append(intro,src,bar,pl,det,tabs,view,foot);render();
+}
+mount(document.getElementById('ghc'),typeof window.runGhc==='function'?window.runGhc:null);
 })();
 </script>
 </body>
